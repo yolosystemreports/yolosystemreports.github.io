@@ -620,6 +620,97 @@ h1,h2,h3{letter-spacing:-.015em}
   .tab-ink,.path::before,.fi,.top,.top-in,.brand img.logo{transition:none}
   .tabpanel:not([hidden]){animation:none}
 }
+
+/* ===== veste 21: pulsanti a lastra spessa (D2) e riquadri di vetro liquido (D4) ===== */
+:root{--leaf:6px 22px 6px 22px;--drop:38px 10px 38px 10px;--drop-s:26px 8px 26px 8px}
+
+/* pulsanti: acrilico con spessore, angoli a foglia */
+.btn-go,.btn-soft{position:relative;overflow:hidden;isolation:isolate;margin-bottom:8px;border-radius:var(--leaf);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .12s ease,box-shadow .12s ease}
+.btn-go::after,.btn-soft::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.6) 46%,transparent 62%);transform:translateX(-125%);transition:transform .7s ease}
+.btn-go:hover::after,.btn-soft:hover::after{transform:translateX(125%)}
+.btn-go,.btn-go:hover{color:var(--ink);border:1px solid rgba(255,255,255,.6);background:linear-gradient(160deg,rgba(255,228,130,.97),rgba(255,160,50,.9) 55%,rgba(255,122,26,.86));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 0 rgba(255,255,255,.3),0 7px 0 rgba(214,98,14,.85),0 8px 0 rgba(255,255,255,.6),0 24px 30px -10px rgba(255,122,26,.6)}
+.btn-soft,.btn-soft:hover{color:var(--ink);border:1px solid rgba(255,255,255,.95);background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(255,255,255,.64) 55%,rgba(236,230,255,.85));
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(109,61,245,.12),0 7px 0 rgba(168,148,255,.6),0 8px 0 rgba(109,61,245,.4),0 24px 30px -10px rgba(52,28,140,.4)}
+.btn-go:hover,.btn-soft:hover{transform:translateY(-2px)}
+.btn-go:active,.btn-soft:active{transform:translateY(5px)}
+.btn-go:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 0 rgba(214,98,14,.85),0 3px 0 rgba(255,255,255,.6),0 10px 14px -6px rgba(255,122,26,.6)}
+.btn-soft:active{box-shadow:inset 0 1px 0 #fff,0 2px 0 rgba(168,148,255,.6),0 3px 0 rgba(109,61,245,.4),0 10px 14px -6px rgba(52,28,140,.4)}
+.hero-band .btn-soft,.hero-band .btn-soft:hover,.cta-band .btn-soft,.cta-band .btn-soft:hover,.band.dark .btn-soft,.band.dark .btn-soft:hover{color:#fff;border-color:rgba(255,255,255,.45);
+  background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.07) 50%,rgba(255,255,255,.18));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(255,255,255,.2),0 7px 0 rgba(150,130,255,.45),0 8px 0 rgba(255,255,255,.5),0 24px 30px -10px rgba(0,0,0,.55)}
+.hero-band .btn-soft:active,.cta-band .btn-soft:active,.band.dark .btn-soft:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 0 rgba(150,130,255,.45),0 3px 0 rgba(255,255,255,.5),0 10px 14px -6px rgba(0,0,0,.55)}
+.who .btn-soft{margin-left:auto}
+.voucher .btn-go,.voucher .btn-go:hover{color:#fff;border-color:rgba(255,255,255,.4);background:linear-gradient(160deg,rgba(96,66,214,.97),rgba(30,18,71,.97));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(255,255,255,.12),0 7px 0 rgba(18,10,42,.9),0 8px 0 rgba(255,255,255,.35),0 24px 30px -10px rgba(18,10,42,.6)}
+.voucher .btn-go:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 0 rgba(18,10,42,.9),0 3px 0 rgba(255,255,255,.35),0 10px 14px -6px rgba(18,10,42,.6)}
+.who .btn-soft{margin-bottom:8px}
+
+/* controlli piccoli: niente pillole */
+.langs{border-radius:8px 16px 8px 16px}
+.langs button{border-radius:5px 12px 5px 12px}
+.menu-btn,.menu-x,.copy{border-radius:6px 16px 6px 16px}
+.chips button,.opt span{border-radius:6px 14px 6px 14px}
+.badge{border-radius:6px 18px 6px 18px}
+.pill-ex,.c-rt,.svc .price .chip{border-radius:5px 12px 5px 12px}
+.ti{border-radius:14px 4px 14px 4px}
+.fi{border-radius:22px 6px 22px 6px}
+.tp-n div,.ex-n div,.app-n div{border-radius:18px 5px 18px 5px}
+.tabpanel{border-radius:0 0 40px 10px}
+.appx{border-radius:var(--drop)}
+
+/* riquadri: vetro liquido, goccia con riflesso e luce interna */
+.tile,.faq details,.form,.ct-card,.who,.ex-cta,.voucher,.next{position:relative;isolation:isolate;border:0;-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+.tile::before,.faq details::before,.form::before,.ct-card::before,.who::before,.ex-cta::before,.voucher::before,.next::before{content:"";position:absolute;inset:0;z-index:-1;width:auto;height:auto;margin:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(ellipse 56% 32% at 24% 7%,rgba(255,255,255,var(--gl,.55)),rgba(255,255,255,0) 72%)}
+.voucher::after{content:none}
+.tile,.faq details,.form{--gl:.6;border-radius:var(--drop);color:var(--ink);background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.5));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 12px 20px rgba(255,255,255,.7),inset 0 -14px 26px rgba(109,61,245,.14),0 26px 40px -24px rgba(52,28,140,.5)}
+.tile{padding:26px 26px 24px;transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),translate .25s ease}
+.tile:hover{translate:0 -3px}
+.form{padding:34px 32px}
+.faq details{border-radius:var(--drop-s);padding:16px 24px 16px 22px}
+.faq details:nth-child(even){background:linear-gradient(135deg,rgba(236,230,255,.92),rgba(196,184,255,.5));color:var(--ink)}
+:is(.grid2,.grid3,.flow,.tsteps)>.tile:nth-child(3n+1),.who,.ex-cta{--gl:.4;color:#fff;background:linear-gradient(135deg,rgba(109,61,245,.94),rgba(47,107,255,.82));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 12px 20px rgba(255,255,255,.2),inset 0 -14px 24px rgba(24,8,110,.5),0 28px 44px -22px rgba(74,34,196,.75)}
+:is(.grid2,.grid3,.flow,.tsteps)>.tile:nth-child(3n),.ct-card,.next{--gl:.3;color:#fff;background:linear-gradient(135deg,rgba(46,28,120,.95),rgba(18,10,42,.94));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 12px 20px rgba(255,255,255,.12),inset 0 -14px 24px rgba(109,61,245,.45),0 28px 44px -22px rgba(18,10,42,.8)}
+.voucher{--gl:.6;border-radius:var(--drop);padding:32px 36px;color:var(--ink);background:linear-gradient(135deg,rgba(255,226,120,.97),rgba(255,138,33,.9));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 12px 20px rgba(255,255,255,.4),inset 0 -14px 24px rgba(214,90,0,.4),0 28px 44px -22px rgba(255,122,26,.8)}
+.who,.next{border-radius:var(--drop-s)}
+.ex-cta{border-radius:var(--drop);padding:28px 32px}
+.ct-card{border-radius:var(--drop);padding:32px 34px}
+@keyframes drift{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.ex-cta,.voucher{animation:drift 6s ease-in-out infinite}
+
+/* schede con foto: didascalia di vetro sopra la foto */
+.card{border-radius:34px 8px 34px 8px}
+.c-rt{top:18px;left:20px}
+.c-body{left:10px;right:10px;bottom:10px;padding:14px 18px 15px;border-radius:26px 6px 26px 6px;overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(20,10,60,.5));-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 10px 16px rgba(255,255,255,.16),inset 0 -12px 20px rgba(109,61,245,.35)}
+
+/* sotto pagine: macchie di colore dietro il vetro */
+.sub-in{position:relative;isolation:isolate}
+.sub-in::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(240px 240px at 98% 14%,rgba(255,198,46,.42),transparent 70%),
+  radial-gradient(300px 300px at 0% 46%,rgba(109,61,245,.26),transparent 70%),
+  radial-gradient(260px 260px at 100% 82%,rgba(255,122,26,.26),transparent 70%),
+  radial-gradient(240px 240px at 2% 96%,rgba(47,107,255,.2),transparent 70%)}
+
+@media (max-width:700px){
+  :root{--drop:30px 8px 30px 8px;--drop-s:22px 7px 22px 7px}
+  .tile{padding:22px 20px}
+  .form{padding:26px 18px}
+  .voucher{padding:28px 24px}
+  .ex-cta{padding:24px 22px}
+  .ct-card{padding:28px 22px}
+  .card{border-radius:28px 7px 28px 7px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ex-cta,.voucher{animation:none}
+  .btn-go::after,.btn-soft::after,.tile{transition:none}
+}
 </style>
 </head>
 <body>
@@ -647,6 +738,7 @@ h1,h2,h3{letter-spacing:-.015em}
   <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
 </svg>
 
@@ -981,6 +1073,7 @@ h1,h2,h3{letter-spacing:-.015em}
     <p class="small note-p" data-k="note"></p>
     <h2 class="grp" data-k="g1"></h2>
     <div class="grid3">
+      <article class="tile svc span2"><span class="ti coral"><svg class="ic"><use href="#i-pin"/></svg></span><h3 data-k="s7t"></h3><p data-k="s7d"></p><div class="price" data-k="s7p"></div></article>
       <article class="tile svc"><span class="ti"><svg class="ic"><use href="#i-scan"/></svg></span><h3 data-k="s1t"></h3><p data-k="s1d"></p><div class="price" data-k="s1p"></div></article>
       <article class="tile svc"><span class="ti ink"><svg class="ic"><use href="#i-phone"/></svg></span><h3 data-k="s2t"></h3><p data-k="s2d"></p><div class="price" data-k="s2p"></div></article>
       <article class="tile svc"><span class="ti palm"><svg class="ic"><use href="#i-target"/></svg></span><h3 data-k="s3t"></h3><p data-k="s3d"></p><div class="price" data-k="s3p"></div></article>
@@ -1020,6 +1113,14 @@ h1,h2,h3{letter-spacing:-.015em}
       <fieldset data-m="m_aim"><legend data-k="q_aim"></legend><div class="opts"><label class="opt"><input type="checkbox" value="ai1"><span data-k="ai1"></span></label><label class="opt"><input type="checkbox" value="ai2"><span data-k="ai2"></span></label><label class="opt"><input type="checkbox" value="ai3"><span data-k="ai3"></span></label><label class="opt"><input type="checkbox" value="ai4"><span data-k="ai4"></span></label><label class="opt"><input type="checkbox" value="ai5"><span data-k="ai5"></span></label><label class="opt"><input type="checkbox" value="ai6"><span data-k="ai6"></span></label></div></fieldset>
       <fieldset data-m="m_close"><legend data-k="q_close"></legend><div class="opts"><label class="opt"><input type="checkbox" value="dc1"><span data-k="dc1"></span></label><label class="opt"><input type="checkbox" value="dc2"><span data-k="dc2"></span></label><label class="opt"><input type="checkbox" value="dc3"><span data-k="dc3"></span></label><label class="opt"><input type="checkbox" value="dc4"><span data-k="dc4"></span></label><label class="opt"><input type="checkbox" value="dc5"><span data-k="dc5"></span></label></div></fieldset>
       <fieldset data-m="m_brand"><legend data-k="q_brand"></legend><div class="opts"><label class="opt"><input type="radio" name="brand" value="br1"><span data-k="br1"></span></label><label class="opt"><input type="radio" name="brand" value="br2"><span data-k="br2"></span></label><label class="opt"><input type="radio" name="brand" value="br3"><span data-k="br3"></span></label><label class="opt"><input type="radio" name="brand" value="br4"><span data-k="br4"></span></label><label class="opt"><input type="radio" name="brand" value="br5"><span data-k="br5"></span></label><label class="opt"><input type="radio" name="brand" value="br6"><span data-k="br6"></span></label><label class="opt"><input type="radio" name="brand" value="br7"><span data-k="br7"></span></label></div></fieldset>
+      <h3 class="fh" data-k="fh2b"></h3>
+      <p class="small" data-k="pf_hint"></p>
+      <fieldset data-m="m_view"><legend data-k="q_view"></legend><div class="opts"><label class="opt"><input type="checkbox" value="v1"><span data-k="v1"></span></label><label class="opt"><input type="checkbox" value="v2"><span data-k="v2"></span></label><label class="opt"><input type="checkbox" value="v3"><span data-k="v3"></span></label><label class="opt"><input type="checkbox" value="v4"><span data-k="v4"></span></label><label class="opt"><input type="checkbox" value="v5"><span data-k="v5"></span></label><label class="opt"><input type="checkbox" value="v6"><span data-k="v6"></span></label></div></fieldset>
+      <fieldset data-m="m_angle"><legend data-k="q_angle"></legend><div class="opts"><label class="opt"><input type="radio" name="angle" value="ag1"><span data-k="ag1"></span></label><label class="opt"><input type="radio" name="angle" value="ag2"><span data-k="ag2"></span></label><label class="opt"><input type="radio" name="angle" value="ag3"><span data-k="ag3"></span></label><label class="opt"><input type="radio" name="angle" value="ag4"><span data-k="ag4"></span></label><label class="opt"><input type="radio" name="angle" value="ag5"><span data-k="ag5"></span></label></div></fieldset>
+      <fieldset data-m="m_height"><legend data-k="q_height"></legend><div class="opts"><label class="opt"><input type="radio" name="height" value="ht1"><span data-k="ht1"></span></label><label class="opt"><input type="radio" name="height" value="ht2"><span data-k="ht2"></span></label><label class="opt"><input type="radio" name="height" value="ht3"><span data-k="ht3"></span></label><label class="opt"><input type="radio" name="height" value="ht4"><span data-k="ht4"></span></label></div></fieldset>
+      <fieldset data-m="m_block"><legend data-k="q_block"></legend><div class="opts"><label class="opt"><input type="checkbox" value="bk1"><span data-k="bk1"></span></label><label class="opt"><input type="checkbox" value="bk2"><span data-k="bk2"></span></label><label class="opt"><input type="checkbox" value="bk3"><span data-k="bk3"></span></label><label class="opt"><input type="checkbox" value="bk4"><span data-k="bk4"></span></label><label class="opt"><input type="checkbox" value="bk5"><span data-k="bk5"></span></label><label class="opt"><input type="checkbox" value="bk6"><span data-k="bk6"></span></label><label class="opt"><input type="checkbox" value="bk7"><span data-k="bk7"></span></label><label class="opt"><input type="checkbox" value="bk8"><span data-k="bk8"></span></label></div></fieldset>
+      <fieldset data-m="m_check"><legend data-k="q_check"></legend><div class="opts"><label class="opt"><input type="radio" name="check" value="ck1"><span data-k="ck1"></span></label><label class="opt"><input type="radio" name="check" value="ck2"><span data-k="ck2"></span></label><label class="opt"><input type="radio" name="check" value="ck3"><span data-k="ck3"></span></label></div></fieldset>
+      <fieldset data-m="m_posneed"><legend data-k="q_posneed"></legend><div class="opts"><label class="opt"><input type="checkbox" value="pn1"><span data-k="pn1"></span></label><label class="opt"><input type="checkbox" value="pn2"><span data-k="pn2"></span></label><label class="opt"><input type="checkbox" value="pn3"><span data-k="pn3"></span></label><label class="opt"><input type="checkbox" value="pn4"><span data-k="pn4"></span></label></div></fieldset>
       <h3 class="fh" data-k="fh3"></h3>
       <div class="row2">
         <label class="fld"><span data-k="f_pos"></span><input type="text" data-m="m_pos" autocomplete="off"></label>
@@ -1061,6 +1162,7 @@ h1,h2,h3{letter-spacing:-.015em}
       <details><summary data-k="q5"></summary><p data-k="a5"></p></details>
       <details><summary data-k="q6"></summary><p data-k="a6"></p></details>
       <details><summary data-k="q7"></summary><p data-k="a7"></p></details>
+      <details><summary data-k="q8"></summary><p data-k="a8"></p></details>
     </div>
     <a class="next" href="#contatti"><span><small data-k="next">Avanti</small><b data-k="nav_ct"></b></span></a>
   </div>
@@ -1242,6 +1344,54 @@ m_aim:"Puntano su",
 m_close:"Telecamere a 2-3 m da",
 m_brand:"Sistema",
 m_hi0:"Ciao Moreno, ho visto la pagina Telecamere che contano.",
+s7t:"Consulenza sul posizionamento delle telecamere",s7p:"<s>CHF 290</s><span class=\"chip\">lancio 190</span>",
+s7d:"Una telecamera conta solo quello che vede bene. Da un fermo immagine per telecamera e da una piantina fatta a mano ti dico cosa si può contare e cosa no, dove spostare o aggiungere una telecamera, a che altezza e con che angolo, e come evitare controluce, riflessi e buio. Ricevi un piano scritto con lo schizzo delle posizioni, utile anche prima di comprare o installare telecamere nuove. Prezzo per locale.",
+q8:"Come so se le mie telecamere sono nella posizione giusta?",
+a8:"Dipende da cosa vuoi contare: servono le mani di chi prepara, il piano dove si appoggiano bevande e piatti e il momento in cui il prodotto esce, da vicino e senza ostacoli. Lo capisco da un fermo immagine per telecamera: nella prova gratuita ti dico cosa si può contare e cosa va sistemato. Se serve un piano completo, c'è la consulenza sul posizionamento.",
+fh2b:"Come inquadrano",
+pf_hint:"Se puoi, allega su WhatsApp un fermo immagine di ogni telecamera a locale vuoto: è la cosa che più aiuta a capire se la posizione va bene.",
+q_view:"Cosa si vede bene dalle telecamere vicine al bancone o al pass? (più risposte)",
+v1:"Le mani di chi prepara",
+v2:"Il piano dove si appoggiano bevande e piatti",
+v3:"Il momento in cui il prodotto esce dal bancone o dal pass",
+v4:"La cassa e il cassetto",
+v5:"Solo la sala in generale",
+v6:"Non lo so",
+q_angle:"Da che angolazione guardano?",
+ag1:"Dall'alto, sopra il piano di lavoro",
+ag2:"Di fronte, all'altezza degli occhi o poco più in alto",
+ag3:"Di lato o in diagonale",
+ag4:"Da lontano, in grandangolo",
+ag5:"Non lo so",
+q_height:"A che altezza sono montate?",
+ht1:"Sotto i 2,5 m",
+ht2:"Tra 2,5 e 3,5 m",
+ht3:"Sopra i 3,5 m",
+ht4:"Non lo so",
+q_block:"Cosa disturba l'immagine? (più risposte)",
+bk1:"Mensole, bottiglie o macchinari davanti",
+bk2:"Persone che passano davanti",
+bk3:"Controluce o finestre",
+bk4:"Riflessi su banco, vetri o acciaio",
+bk5:"Buio o poca luce la sera",
+bk6:"Obiettivo sporco o appannato",
+bk7:"Niente di tutto questo",
+bk8:"Non l'ho mai controllato",
+q_check:"Hai mai riguardato una registrazione per vedere se l'inquadratura basta?",
+ck1:"Sì, e si vede bene",
+ck2:"Sì, ma si vede poco",
+ck3:"No, mai",
+q_posneed:"Ti serve aiuto sulla posizione? (più risposte)",
+pn1:"Vorrei sapere se vanno bene dove sono",
+pn2:"Voglio spostarle o aggiungerne",
+pn3:"Devo ancora installarle",
+pn4:"Sono a posto così",
+m_view:"Si vede bene",
+m_angle:"Angolazione",
+m_height:"Altezza",
+m_block:"Disturbi",
+m_check:"Inquadratura già controllata",
+m_posneed:"Aiuto sulla posizione",
 nav_home:"Home",
 nav_perche:"Perché verificare",
 nav_come:"Come funziona",
@@ -1482,6 +1632,54 @@ m_aim:"Gerichtet auf",
 m_close:"Kameras 2–3 m entfernt von",
 m_brand:"System",
 m_hi0:"Hallo Moreno, ich habe die Seite Kameras, die zählen gesehen.",
+s7t:"Beratung zur Kamerapositionierung",s7p:"<s>CHF 290</s><span class=\"chip\">Lancierung 190</span>",
+s7d:"Eine Kamera zählt nur, was sie gut sieht. Anhand eines Standbilds pro Kamera und einer Handskizze des Grundrisses sage ich Ihnen, was sich zählen lässt und was nicht, wo eine Kamera versetzt oder ergänzt werden sollte, in welcher Höhe und mit welchem Winkel, und wie sich Gegenlicht, Spiegelungen und Dunkelheit vermeiden lassen. Sie erhalten einen schriftlichen Plan mit einer Skizze der Positionen, auch nützlich vor dem Kauf oder der Installation neuer Kameras. Preis pro Betrieb.",
+q8:"Woher weiss ich, ob meine Kameras richtig positioniert sind?",
+a8:"Das hängt davon ab, was gezählt werden soll: Man muss die Hände der zubereitenden Person sehen, die Fläche, auf der Getränke und Teller abgestellt werden, und den Moment, in dem das Produkt hinausgeht, aus der Nähe und ohne Hindernisse. Ich erkenne das an einem Standbild pro Kamera: Im Gratis-Test sage ich Ihnen, was sich zählen lässt und was angepasst werden muss. Für einen vollständigen Plan gibt es die Beratung zur Kamerapositionierung.",
+fh2b:"Wie die Kameras aufnehmen",
+pf_hint:"Wenn möglich, senden Sie über WhatsApp ein Standbild jeder Kamera bei leerem Betrieb: Das hilft am meisten, um zu beurteilen, ob die Position stimmt.",
+q_view:"Was ist von den Kameras nahe an Theke oder Pass gut zu sehen? (mehrere Antworten)",
+v1:"Die Hände der Person, die zubereitet",
+v2:"Die Fläche, auf der Getränke und Teller abgestellt werden",
+v3:"Der Moment, in dem das Produkt die Theke oder den Pass verlässt",
+v4:"Die Kasse und die Schublade",
+v5:"Nur der Gastraum allgemein",
+v6:"Weiss ich nicht",
+q_angle:"Aus welchem Winkel schauen sie?",
+ag1:"Von oben, über der Arbeitsfläche",
+ag2:"Von vorn, auf Augenhöhe oder etwas höher",
+ag3:"Von der Seite oder diagonal",
+ag4:"Aus der Ferne, im Weitwinkel",
+ag5:"Weiss ich nicht",
+q_height:"In welcher Höhe sind sie montiert?",
+ht1:"Unter 2,5 m",
+ht2:"Zwischen 2,5 und 3,5 m",
+ht3:"Über 3,5 m",
+ht4:"Weiss ich nicht",
+q_block:"Was stört das Bild? (mehrere Antworten)",
+bk1:"Regale, Flaschen oder Geräte davor",
+bk2:"Personen, die davor vorbeigehen",
+bk3:"Gegenlicht oder Fenster",
+bk4:"Spiegelungen auf Theke, Glas oder Edelstahl",
+bk5:"Dunkelheit oder wenig Licht am Abend",
+bk6:"Verschmutztes oder beschlagenes Objektiv",
+bk7:"Nichts davon",
+bk8:"Nie geprüft",
+q_check:"Haben Sie je eine Aufnahme angesehen, um zu prüfen, ob der Bildausschnitt genügt?",
+ck1:"Ja, man sieht gut",
+ck2:"Ja, aber man sieht wenig",
+ck3:"Nein, nie",
+q_posneed:"Brauchen Sie Hilfe bei der Position? (mehrere Antworten)",
+pn1:"Ich möchte wissen, ob sie dort passen, wo sie sind",
+pn2:"Ich möchte sie versetzen oder ergänzen",
+pn3:"Ich muss sie noch installieren",
+pn4:"Alles in Ordnung so",
+m_view:"Gut zu sehen",
+m_angle:"Winkel",
+m_height:"Höhe",
+m_block:"Störungen",
+m_check:"Bildausschnitt bereits geprüft",
+m_posneed:"Hilfe bei der Position",
 nav_home:"Start",
 nav_perche:"Warum prüfen",
 nav_come:"So funktioniert's",
@@ -1722,6 +1920,54 @@ m_aim:"Orientées vers",
 m_close:"Caméras à 2-3 m",
 m_brand:"Système",
 m_hi0:"Bonjour Moreno, j'ai vu la page Des caméras qui comptent.",
+s7t:"Conseil sur l'emplacement des caméras",s7p:"<s>CHF 290</s><span class=\"chip\">lancement 190</span>",
+s7d:"Une caméra ne compte que ce qu'elle voit bien. À partir d'une image fixe par caméra et d'un plan fait à la main, je vous dis ce qu'on peut compter et ce qui ne l'est pas, où déplacer ou ajouter une caméra, à quelle hauteur et sous quel angle, et comment éviter contre-jour, reflets et obscurité. Vous recevez un plan écrit avec un croquis des positions, utile aussi avant d'acheter ou d'installer de nouvelles caméras. Prix par établissement.",
+q8:"Comment savoir si mes caméras sont bien placées ?",
+a8:"Cela dépend de ce qu'on veut compter : il faut voir les mains de la personne qui prépare, le plan où l'on pose boissons et assiettes et le moment où le produit sort, de près et sans obstacle. Je le vois sur une image fixe par caméra : dans le test gratuit, je vous dis ce qui peut être compté et ce qu'il faut corriger. Pour un plan complet, il y a le conseil sur l'emplacement des caméras.",
+fh2b:"Comment elles filment",
+pf_hint:"Si vous le pouvez, joignez sur WhatsApp une image fixe de chaque caméra, établissement vide : c'est ce qui aide le plus à voir si la position convient.",
+q_view:"Que voit-on bien depuis les caméras proches du comptoir ou de la passe ? (plusieurs réponses)",
+v1:"Les mains de la personne qui prépare",
+v2:"Le plan où l'on pose boissons et assiettes",
+v3:"Le moment où le produit quitte le comptoir ou la passe",
+v4:"La caisse et le tiroir-caisse",
+v5:"Seulement la salle en général",
+v6:"Je ne sais pas",
+q_angle:"Sous quel angle filment-elles ?",
+ag1:"D'en haut, au-dessus du plan de travail",
+ag2:"De face, à hauteur d'yeux ou un peu plus haut",
+ag3:"De côté ou en diagonale",
+ag4:"De loin, en grand angle",
+ag5:"Je ne sais pas",
+q_height:"À quelle hauteur sont-elles montées ?",
+ht1:"Moins de 2,5 m",
+ht2:"Entre 2,5 et 3,5 m",
+ht3:"Plus de 3,5 m",
+ht4:"Je ne sais pas",
+q_block:"Qu'est-ce qui gêne l'image ? (plusieurs réponses)",
+bk1:"Étagères, bouteilles ou machines devant",
+bk2:"Des personnes qui passent devant",
+bk3:"Contre-jour ou fenêtres",
+bk4:"Reflets sur le comptoir, les vitres ou l'inox",
+bk5:"Obscurité ou peu de lumière le soir",
+bk6:"Objectif sale ou embué",
+bk7:"Rien de tout cela",
+bk8:"Je n'ai jamais vérifié",
+q_check:"Avez-vous déjà revu un enregistrement pour voir si le cadrage suffit ?",
+ck1:"Oui, et on voit bien",
+ck2:"Oui, mais on voit peu",
+ck3:"Non, jamais",
+q_posneed:"Avez-vous besoin d'aide pour la position ? (plusieurs réponses)",
+pn1:"Je voudrais savoir si elles conviennent là où elles sont",
+pn2:"Je veux les déplacer ou en ajouter",
+pn3:"Je dois encore les installer",
+pn4:"Tout est en ordre",
+m_view:"On voit bien",
+m_angle:"Angle",
+m_height:"Hauteur",
+m_block:"Gênes",
+m_check:"Cadrage déjà vérifié",
+m_posneed:"Aide sur la position",
 nav_home:"Accueil",
 nav_perche:"Pourquoi vérifier",
 nav_come:"Comment ça marche",
@@ -1962,6 +2208,54 @@ m_aim:"Pointing at",
 m_close:"Cameras 2–3 m from",
 m_brand:"System",
 m_hi0:"Hi Moreno, I saw the Cameras that count page.",
+s7t:"Camera placement consultation",s7p:"<s>CHF 290</s><span class=\"chip\">launch 190</span>",
+s7d:"A camera only counts what it sees well. From one still per camera and a hand-drawn floor plan, I tell you what can be counted and what can't, where to move or add a camera, at what height and angle, and how to avoid backlight, reflections and darkness. You get a written plan with a sketch of the positions, also useful before you buy or install new cameras. Price per venue.",
+q8:"How do I know if my cameras are in the right place?",
+a8:"It depends on what you want to count: I need to see the hands of whoever is preparing, the surface where drinks and plates are set down, and the moment the product leaves, up close and with nothing in the way. I can tell from one still per camera: in the free trial I tell you what can be counted and what needs fixing. For a complete plan there is the camera placement consultation.",
+fh2b:"How they frame the scene",
+pf_hint:"If you can, attach a still from each camera on WhatsApp, taken when the venue is empty: it is the most useful thing for judging whether the position works.",
+q_view:"What can you see clearly from the cameras near the bar or the pass? (choose any)",
+v1:"The hands of whoever is preparing",
+v2:"The surface where drinks and plates are set down",
+v3:"The moment the product leaves the bar or the pass",
+v4:"The till and the cash drawer",
+v5:"Only the room in general",
+v6:"I don't know",
+q_angle:"What angle do they look from?",
+ag1:"From above, over the work surface",
+ag2:"From the front, at eye level or a little higher",
+ag3:"From the side or diagonally",
+ag4:"From far away, wide angle",
+ag5:"I don't know",
+q_height:"How high are they mounted?",
+ht1:"Under 2.5 m",
+ht2:"Between 2.5 and 3.5 m",
+ht3:"Over 3.5 m",
+ht4:"I don't know",
+q_block:"What gets in the way of the image? (choose any)",
+bk1:"Shelves, bottles or machines in front",
+bk2:"People walking in front",
+bk3:"Backlight or windows",
+bk4:"Reflections on the counter, glass or steel",
+bk5:"Darkness or little light in the evening",
+bk6:"Dirty or fogged lens",
+bk7:"None of these",
+bk8:"I've never checked",
+q_check:"Have you ever replayed a recording to see whether the framing is good enough?",
+ck1:"Yes, and it looks good",
+ck2:"Yes, but you can't see much",
+ck3:"No, never",
+q_posneed:"Do you need help with the position? (choose any)",
+pn1:"I'd like to know if they are fine where they are",
+pn2:"I want to move them or add some",
+pn3:"I still have to install them",
+pn4:"We're fine as they are",
+m_view:"Clearly visible",
+m_angle:"Angle",
+m_height:"Height",
+m_block:"What gets in the way",
+m_check:"Framing already checked",
+m_posneed:"Help with position",
 nav_home:"Home",
 nav_perche:"Why check",
 nav_come:"How it works",
