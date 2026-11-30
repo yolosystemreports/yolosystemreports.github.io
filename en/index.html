@@ -800,7 +800,7 @@ h1,h2,h3{letter-spacing:-.015em}
         <p class="h-sub" data-k="h_s">Per hotel e ristoranti, con le telecamere che hai già.</p>
         <div class="ctas">
           <a class="btn-go" href="#prova"><span data-k="cta_trial">Prova gratis, senza mandarmi video</span><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></a>
-          <a class="btn-soft" href="#esempio" data-k="h_cta2">Guarda un esempio</a>
+          <a class="btn-soft" data-app href="https://camerasthatcount.github.io/app/" target="_blank" rel="noopener"><span data-k="lens_open">Apri l'app</span><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></a>
         </div>
         <p class="for" data-k="for">Per hotel · resort · ristoranti · bar e beach club</p>
       </div>
@@ -975,6 +975,7 @@ h1,h2,h3{letter-spacing:-.015em}
     <h1 class="h-page" tabindex="-1" data-k="ex_t"></h1>
   </div></div>
   <div class="wrap sub-in">
+    <div class="ex-cta" style="margin:0 0 28px"><span><b data-k="lens_t"></b><span data-k="lens_d"></span></span><a class="btn-go" data-app href="https://camerasthatcount.github.io/app/" target="_blank" rel="noopener"><span data-k="lens_open"></span><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></a></div>
     <div class="appx">
       <div>
         <div class="ex-head"><b data-k="ex_place"></b><span data-k="ex_date"></span><span class="pill-ex" data-k="ex_tag"></span></div>
@@ -1392,6 +1393,9 @@ m_height:"Altezza",
 m_block:"Disturbi",
 m_check:"Inquadratura già controllata",
 m_posneed:"Aiuto sulla posizione",
+lens_open:"Apri l'app",
+lens_t:"Prova l'app vera",
+lens_d:"YSR Lens con dati di esempio: tocca, filtra e cambia lingua.",
 nav_home:"Home",
 nav_perche:"Perché verificare",
 nav_come:"Come funziona",
@@ -1680,6 +1684,9 @@ m_height:"Höhe",
 m_block:"Störungen",
 m_check:"Bildausschnitt bereits geprüft",
 m_posneed:"Hilfe bei der Position",
+lens_open:"App öffnen",
+lens_t:"Probieren Sie die echte App",
+lens_d:"YSR Lens mit Beispieldaten: antippen, filtern, Sprache wechseln.",
 nav_home:"Start",
 nav_perche:"Warum prüfen",
 nav_come:"So funktioniert's",
@@ -1968,6 +1975,9 @@ m_height:"Hauteur",
 m_block:"Gênes",
 m_check:"Cadrage déjà vérifié",
 m_posneed:"Aide sur la position",
+lens_open:"Ouvrir l'app",
+lens_t:"Essayez la vraie app",
+lens_d:"YSR Lens avec des données d'exemple : touchez, filtrez, changez de langue.",
 nav_home:"Accueil",
 nav_perche:"Pourquoi vérifier",
 nav_come:"Comment ça marche",
@@ -2256,6 +2266,9 @@ m_height:"Height",
 m_block:"What gets in the way",
 m_check:"Framing already checked",
 m_posneed:"Help with position",
+lens_open:"Open the app",
+lens_t:"Try the real app",
+lens_d:"YSR Lens with sample data: tap, filter and switch language.",
 nav_home:"Home",
 nav_perche:"Why check",
 nav_come:"How it works",
@@ -2378,7 +2391,7 @@ function setLang(l){
   document.querySelectorAll("[data-k]").forEach(el=>{const v=d[el.dataset.k]; if(v==null) return; if(v.indexOf("<")>-1) el.innerHTML=v; else el.textContent=v;});
   document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l?"true":"false"));
   document.querySelectorAll("[data-ph]").forEach(el=>{const v=d[el.dataset.ph]; if(v!=null) el.placeholder=v;});
-  renderEx(); readTimes(); setTitle(); updSend(); if(typeof inkNow==="function") inkNow();
+  renderEx(); readTimes(); setTitle(); updSend(); document.querySelectorAll("[data-app]").forEach(a=>{a.href="https://camerasthatcount.github.io/app/?lang="+cur}); if(typeof inkNow==="function") inkNow();
   try{localStorage.setItem("tcc-lang",l)}catch(e){}
 }
 function savedLang(){
