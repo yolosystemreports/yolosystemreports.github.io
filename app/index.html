@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YSR Lens</title>
+<meta name="description" content="YSR Lens, l'app di Yolo System Reports: cassa e telecamere a confronto, ogni mattina.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120A2A">
+<link rel="manifest" href="/app/manifest.json">
+<link rel="icon" type="image/png" href="/img/icona.png">
+<link rel="apple-touch-icon" href="/img/icona.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Sora:wght@300..800&family=VT323&display=swap">
+<style>html{color-scheme:dark}[hidden]{display:none!important}</style>
+<style>
+/* Layout: app da telefono, colonna centrata su schermo largo; barra in alto, cinque schede in basso, dettagli in un foglio che sale dal basso. Stessi token del sito. */
+:root{
+  --night:#120A2A; --night2:#1E1247; --ink:#F4F0FF; --mute:#B9AEDD; --line:rgba(255,255,255,.14);
+  --sun:#FFC62E; --coral:#FF7A1A; --violet:#6D3DF5; --blue:#2F6BFF; --teal:#3DDCC0; --bad:#FF6B5A;
+  --grad:linear-gradient(100deg,#FFC62E,#FF7A1A);
+  --display:"Sora",system-ui,"Segoe UI",sans-serif; --body:"Manrope",system-ui,"Segoe UI",sans-serif; --mono:"VT323",ui-monospace,Consolas,monospace;
+  --leaf:6px 20px 6px 20px; --drop:30px 8px 30px 8px; --drop-s:22px 7px 22px 7px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--night);color:var(--ink);font:15px/1.5 var(--body);min-height:100dvh;
+  background-image:radial-gradient(420px 360px at 100% 0%,rgba(109,61,245,.55),transparent 70%),radial-gradient(360px 320px at 0% 55%,rgba(47,107,255,.28),transparent 70%),radial-gradient(380px 320px at 100% 100%,rgba(255,122,26,.30),transparent 70%);
+  background-attachment:fixed}
+button{font-family:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+svg.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{position:relative;max-width:460px;margin:0 auto;min-height:100dvh;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* barra in alto */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:12px;padding-block:10px;background:rgba(18,10,42,.78);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid rgba(255,255,255,.1)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--night)}
+.bar img{height:38px;width:auto}
+.bar .nm{flex:1;min-width:0}
+.bar b{display:block;font:700 1.02rem/1.1 var(--display)}
+.bar small{display:block;color:var(--mute);font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo{font:700 10px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:rgba(255,198,46,.18);border:1px solid rgba(255,198,46,.5);padding:5px 8px;border-radius:5px 12px 5px 12px}
+.ibtn{width:40px;height:40px;display:grid;place-items:center;border:0;cursor:pointer;border-radius:6px 16px 6px 16px;background:var(--grad);color:#17112B}
+
+/* schermate */
+.screen{display:none;padding-block:18px 8px}
+.screen.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1,h2,h3{margin:0;font-family:var(--display);letter-spacing:-.02em}
+.h1{font-weight:600;font-size:1.7rem;line-height:1.1}
+.h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h2{font-weight:700;font-size:1.05rem;margin:22px 2px 10px}
+.sub{color:var(--mute);font-size:.88rem;margin:4px 0 0}
+.lbl{font:700 11px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--sun)}
+
+/* riquadri: vetro liquido */
+.box{position:relative;isolation:isolate;border-radius:var(--drop);padding:16px 18px;
+  background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(20,10,60,.45));-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 12px 18px rgba(255,255,255,.12),inset 0 -14px 22px rgba(109,61,245,.35),0 18px 34px -16px rgba(0,0,0,.7)}
+.box::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 56% 32% at 24% 7%,rgba(255,255,255,.34),rgba(255,255,255,0) 72%)}
+.box.hot{background:linear-gradient(135deg,rgba(255,200,70,.92),rgba(255,120,24,.85));color:#17112B;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 12px 18px rgba(255,255,255,.35),inset 0 -14px 22px rgba(190,70,0,.35),0 18px 34px -14px rgba(255,122,26,.6)}
+.box.hot .sub,.box.hot small{color:#3A2410}
+.photo{background-size:cover;background-position:center;color:#fff}
+.photo.ph1{background-image:linear-gradient(rgba(12,6,32,.15),rgba(12,6,32,.65)),url(/img/bar-mare.jpg)}
+.photo::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit}
+
+/* pulsanti: lastra spessa */
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;margin-bottom:8px;padding:14px 20px;border:1px solid rgba(255,255,255,.6);border-radius:var(--leaf);font:700 .95rem/1.1 var(--body);color:#17112B;
+  background:linear-gradient(160deg,rgba(255,228,130,.97),rgba(255,160,50,.9) 55%,rgba(255,122,26,.86));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 0 rgba(255,255,255,.3),0 7px 0 rgba(214,98,14,.85),0 8px 0 rgba(255,255,255,.6),0 22px 28px -10px rgba(255,122,26,.55);
+  transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 0 rgba(214,98,14,.85),0 3px 0 rgba(255,255,255,.6),0 10px 14px -6px rgba(255,122,26,.6)}
+.btn.alt{color:#fff;border-color:rgba(255,255,255,.45);background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.07) 50%,rgba(255,255,255,.18));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(255,255,255,.2),0 7px 0 rgba(150,130,255,.45),0 8px 0 rgba(255,255,255,.5),0 22px 28px -10px rgba(0,0,0,.55)}
+.btn.alt:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 0 rgba(150,130,255,.45),0 3px 0 rgba(255,255,255,.5)}
+.btn.block{display:flex;width:100%}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+
+/* numeri */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.stats .box{padding:12px 12px 12px;border-radius:22px 6px 22px 6px;min-width:0}
+.stats b{display:block;font:700 1.9rem/1 var(--display);font-variant-numeric:tabular-nums}
+.stats span{display:block;font-size:.75rem;line-height:1.25;margin-top:6px;color:var(--mute)}
+.stats .hot span{color:#3A2410}
+.big{font:700 2rem/1.05 var(--display);font-variant-numeric:tabular-nums}
+.split{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:12px 0 8px;background:rgba(255,255,255,.12)}
+.split i{display:block;height:100%}
+.legend{display:flex;justify-content:space-between;gap:10px;font-size:.82rem;color:var(--mute)}
+.legend b{color:var(--ink)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+
+/* elenchi */
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;border:0;padding:12px 14px;border-radius:20px 6px 20px 6px;
+  background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(20,10,60,.4));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 8px 14px rgba(255,255,255,.07),0 12px 24px -14px rgba(0,0,0,.7)}
+.it .tl{flex:none;width:44px;height:44px;border-radius:14px 4px 14px 4px;display:grid;place-items:center;background:var(--grad);color:#17112B}
+.it .tx{flex:1;min-width:0}
+.it .tx b{display:block;font:700 .98rem/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .tx small{display:block;color:var(--mute);font-size:.8rem}
+.it .am{flex:none;text-align:right;font:700 .95rem/1.1 var(--display);font-variant-numeric:tabular-nums}
+.pill{display:inline-block;margin-top:3px;font:700 10px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:4px 10px 4px 10px}
+.pill.new{background:rgba(255,198,46,.2);color:var(--sun)}
+.pill.seen{background:rgba(61,220,192,.18);color:var(--teal)}
+.pill.flag{background:rgba(255,107,90,.2);color:var(--bad)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;cursor:pointer;border:1px solid rgba(255,255,255,.25);padding:9px 14px;font:700 .85rem/1 var(--body);border-radius:6px 14px 6px 14px;background:rgba(255,255,255,.08)}
+.chips button[aria-pressed="true"]{background:var(--grad);border-color:transparent;color:#17112B}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding:0 4px;font:700 1rem var(--display)}
+.tot b{color:var(--sun);font-variant-numeric:tabular-nums}
+
+/* serata */
+.chart{display:flex;align-items:flex-end;gap:8px;height:150px;margin-top:14px}
+.chart .c{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.chart .bars{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px}
+.chart .bars i{display:block;width:42%;border-radius:4px 4px 0 0}
+.chart .bars i.a{background:linear-gradient(180deg,#8B6BFF,#6D3DF5)}
+.chart .bars i.b{background:var(--grad)}
+.chart .c.pk .bars i.b{box-shadow:0 0 14px rgba(255,122,26,.8)}
+.chart small{font-size:.7rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.key{display:flex;gap:14px;font-size:.78rem;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tm{display:flex;align-items:flex-end;gap:6px;height:84px;margin-top:12px}
+.tm i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#8B6BFF,#4F2FC8);position:relative}
+.tm i.pk{background:var(--grad)}
+.tm i span{position:absolute;left:0;right:0;top:-18px;text-align:center;font:600 .7rem var(--body);color:var(--mute);font-variant-numeric:tabular-nums}
+
+/* telecamere */
+.cam{margin-bottom:12px}
+.cam header{display:flex;align-items:center;gap:12px}
+.cam header .tl{flex:none;width:42px;height:42px;border-radius:14px 4px 14px 4px;display:grid;place-items:center;background:rgba(255,255,255,.14)}
+.cam header b{display:block;font:700 1rem/1.15 var(--display)}
+.cam header small{display:block;color:var(--mute);font-size:.8rem}
+.cam header .st{margin-left:auto}
+.m{display:grid;grid-template-columns:78px 1fr 34px;align-items:center;gap:10px;font-size:.82rem;margin-top:10px;color:var(--mute)}
+.m .tr{height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+.m .tr i{display:block;height:100%;border-radius:4px}
+.m b{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.tip{margin:12px 0 0;font-size:.88rem;padding:10px 12px;border-radius:12px 4px 12px 4px;background:rgba(255,198,46,.12);border:1px solid rgba(255,198,46,.3)}
+.tip.ok{background:rgba(61,220,192,.1);border-color:rgba(61,220,192,.3)}
+
+/* report */
+.day{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 14px}
+.day b{font:700 .95rem var(--display)}
+.day .tr{height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+.day .tr i{display:block;height:100%;background:var(--grad);border-radius:4px}
+.day .am{font:700 .92rem var(--display);font-variant-numeric:tabular-nums;text-align:right}
+.day small{color:var(--mute);display:block;font-size:.74rem}
+
+/* barra a schede */
+.tabs{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:25;width:min(444px,calc(100% - 20px));display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px;
+  border-radius:26px 8px 26px 8px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(20,10,60,.7));-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 10px 16px rgba(255,255,255,.1),0 20px 36px -10px rgba(0,0,0,.8)}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;cursor:pointer;padding:8px 2px 7px;border-radius:14px 4px 14px 4px;font:600 .68rem/1.1 var(--body);color:var(--mute);min-width:0}
+.tabs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabs svg{width:22px;height:22px}
+.tabs button[aria-current="page"]{background:var(--grad);color:#17112B}
+
+/* foglio */
+.sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,5,28,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.sheet[hidden]{display:none}
+.panel{width:min(460px,100%);max-height:88dvh;overflow:auto;padding:22px max(18px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));border-radius:34px 10px 0 0;
+  background:linear-gradient(160deg,#2E1E78,#1B1040);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 -20px 40px rgba(0,0,0,.5);animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.panel h2{font-size:1.25rem;font-weight:700}
+.kv{display:grid;gap:0;margin:16px 0 4px}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.12)}
+.kv span{color:var(--mute)}
+.kv b{font-weight:700;text-align:right}
+.note{font-size:.84rem;color:var(--mute);margin:12px 0}
+.ctrl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}
+.ctrl label{font-weight:600}
+.sw{position:relative;flex:none;width:50px;height:28px;border:0;cursor:pointer;border-radius:6px 14px 6px 14px;background:rgba(255,255,255,.18);transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:4px 10px 4px 10px;background:#fff;transition:transform .2s}
+.sw[aria-pressed="true"]{background:var(--grad)}
+.sw[aria-pressed="true"]::after{transform:translateX(22px);background:#17112B}
+select{font:600 .95rem var(--body);color:var(--ink);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:6px 12px 6px 12px;padding:8px 10px}
+select option{color:#17112B}
+.langs{display:flex;gap:6px}
+.langs button{cursor:pointer;border:1px solid rgba(255,255,255,.3);padding:8px 12px;font:700 .85rem var(--body);border-radius:5px 12px 5px 12px;background:rgba(255,255,255,.08)}
+.langs button[aria-pressed="true"]{background:var(--grad);color:#17112B;border-color:transparent}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);z-index:60;max-width:min(420px,calc(100% - 32px));padding:11px 16px;border-radius:6px 16px 6px 16px;background:var(--night2);border:1px solid rgba(255,255,255,.3);font-weight:600;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m23 7-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
+  <symbol id="i-glass" viewBox="0 0 24 24"><path d="M8 22h8M12 15v7M5 3h14l-1 7a6 6 0 0 1-12 0z"/></symbol>
+  <symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <header class="bar pad">
+    <img src="/img/logo-ysr.png" alt="" width="246" height="321">
+    <div class="nm"><b>YSR Lens</b><small id="venue"></small></div>
+    <span class="demo" data-k="demo"></span>
+    <button class="ibtn" id="gear" type="button" aria-label="Impostazioni"><svg class="ic"><use href="#i-gear"/></svg></button>
+  </header>
+
+  <main>
+    <section class="screen pad on" id="s-mattino" aria-labelledby="h-mattino">
+      <div class="box photo ph1" style="padding:22px 20px 20px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end">
+        <span class="lbl" id="date"></span>
+        <h1 class="h1" id="h-mattino" data-k="hello"></h1>
+        <p class="sub" style="color:#E7E0FF" data-k="hello_s"></p>
+      </div>
+      <div class="stats">
+        <div class="box"><b id="n-seen"></b><span data-k="seen"></span></div>
+        <div class="box"><b id="n-reg"></b><span data-k="reg"></span></div>
+        <div class="box hot"><b id="n-diff"></b><span data-k="diff"></span></div>
+      </div>
+      <h2 class="h2" data-k="value_t"></h2>
+      <div class="box">
+        <div class="big" id="val"></div>
+        <p class="sub" data-k="value_s"></p>
+        <div class="split"><i id="sp-b" style="background:#FFC62E"></i><i id="sp-p" style="background:#8B6BFF"></i></div>
+        <div class="legend"><span><i class="dot" style="background:#FFC62E"></i><span data-k="bar"></span> <b id="v-b"></b></span><span><i class="dot" style="background:#8B6BFF"></i><span data-k="pass"></span> <b id="v-p"></b></span></div>
+      </div>
+      <h2 class="h2" data-k="tocheck"></h2>
+      <ul class="list" id="l-new"></ul>
+      <div style="margin-top:14px"><button class="btn alt block" type="button" data-go="differenze"><span data-k="all_diff"></span></button></div>
+      <h2 class="h2" data-k="pass_t"></h2>
+      <div class="box"><div class="big"><span id="med"></span> <small style="font:600 .9rem var(--body);color:var(--mute)" data-k="min"></small></div><p class="sub" id="med-s"></p></div>
+    </section>
+
+    <section class="screen pad" id="s-differenze" aria-labelledby="h-diff">
+      <h1 class="h1" id="h-diff" data-k="t_diff"></h1>
+      <p class="sub" data-k="t_diff_s"></p>
+      <div class="chips" id="chips" style="margin-top:14px"></div>
+      <ul class="list" id="l-all"></ul>
+      <div class="tot"><span data-k="total"></span><b id="tot"></b></div>
+    </section>
+
+    <section class="screen pad" id="s-serata" aria-labelledby="h-serata">
+      <h1 class="h1" id="h-serata" data-k="t_eve"></h1>
+      <p class="sub" data-k="t_eve_s"></p>
+      <div class="box" style="margin-top:14px">
+        <span class="lbl" data-k="per_hour"></span>
+        <div class="chart" id="chart"></div>
+        <div class="key"><span><i style="background:#8B6BFF"></i><span data-k="k_seen"></span></span><span><i style="background:#FF9A28"></i><span data-k="k_reg"></span></span></div>
+      </div>
+      <h2 class="h2" data-k="pass_t"></h2>
+      <div class="box"><span class="lbl" data-k="med_h"></span><div class="tm" id="tm"></div>
+        <div class="legend" style="margin-top:10px"><span data-k="slow"></span><b id="slow"></b></div></div>
+    </section>
+
+    <section class="screen pad" id="s-telecamere" aria-labelledby="h-cam">
+      <h1 class="h1" id="h-cam" data-k="t_cam"></h1>
+      <p class="sub" data-k="t_cam_s"></p>
+      <div id="cams" style="margin-top:14px"></div>
+      <div class="box hot" style="margin-top:6px"><b style="font:700 1.05rem var(--display)" data-k="adv_t"></b><p class="sub" data-k="adv_s"></p>
+        <a class="btn block" id="adv" href="#" target="_blank" rel="noopener" style="margin-top:12px;text-decoration:none"><svg class="ic"><use href="#i-send"/></svg><span data-k="adv_b"></span></a></div>
+    </section>
+
+    <section class="screen pad" id="s-report" aria-labelledby="h-rep">
+      <h1 class="h1" id="h-rep" data-k="t_rep"></h1>
+      <p class="sub" data-k="t_rep_s"></p>
+      <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="box"><b id="w-n"></b><span data-k="w_n"></span></div>
+        <div class="box hot"><b id="w-v"></b><span data-k="w_v"></span></div>
+      </div>
+      <h2 class="h2" data-k="days"></h2>
+      <ul class="list" id="days"></ul>
+      <div style="margin-top:14px"><button class="btn alt block" type="button" id="pdf"><svg class="ic"><use href="#i-file"/></svg><span data-k="pdf"></span></button></div>
+    </section>
+  </main>
+
+  <nav class="tabs" id="tabs" aria-label="Menu">
+    <button type="button" data-go="mattino"><svg class="ic"><use href="#i-sun"/></svg><span data-k="n_mat"></span></button>
+    <button type="button" data-go="differenze"><svg class="ic"><use href="#i-alert"/></svg><span data-k="n_diff"></span></button>
+    <button type="button" data-go="serata"><svg class="ic"><use href="#i-bars"/></svg><span data-k="n_eve"></span></button>
+    <button type="button" data-go="telecamere"><svg class="ic"><use href="#i-video"/></svg><span data-k="n_cam"></span></button>
+    <button type="button" data-go="report"><svg class="ic"><use href="#i-file"/></svg><span data-k="n_rep"></span></button>
+  </nav>
+</div>
+
+<div class="sheet" id="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="p-t"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const T={
+it:{demo:"Demo · dati di esempio",hello:"Buongiorno",hello_s:"Ecco com'è andata la serata di ieri.",seen:"visti uscire dalle telecamere",reg:"registrati in cassa",diff:"non registrati",
+value_t:"Valore delle differenze",value_s:"Quanto è uscito senza essere battuto, a prezzo di listino.",bar:"Bancone",pass:"Pass",tocheck:"Da controllare",all_diff:"Vedi tutte le differenze",pass_t:"Tempo al pass",min:"minuti in media",
+med_s:"Dall'ordine al piatto al pass. Il picco alle 21:00: 15 minuti.",t_diff:"Differenze",t_diff_s:"Ogni uscita vista in telecamera senza un conto in cassa.",f_all:"Tutte",f_new:"Da vedere",total:"Totale",
+t_eve:"La serata",t_eve_s:"Cosa è uscito e cosa è stato battuto, ora per ora.",per_hour:"Uscite per ora",k_seen:"Viste",k_reg:"Registrate",med_h:"Minuti medi al pass, per ora",slow:"Il piatto più lento",
+t_cam:"Telecamere",t_cam_s:"Stato e posizione di ogni telecamera: una telecamera conta solo quello che vede bene.",ok:"Va bene",warn:"Da migliorare",dist:"Distanza",ang:"Angolo",light:"Luce",
+adv_t:"Vuoi un piano di posizionamento?",adv_s:"Con un fermo immagine per telecamera ti dico cosa spostare o aggiungere.",adv_b:"Chiedi la consulenza",
+t_rep:"Report",t_rep_s:"Il riepilogo dei giorni, ogni mattina alle 8.",w_n:"differenze in 7 giorni",w_v:"valore in 7 giorni",days:"Ultimi 7 giorni",pdf:"Scarica il report in PDF",pdf_t:"Il PDF c'è con i dati veri del tuo locale.",
+n_mat:"Mattino",n_diff:"Differenze",n_eve:"Serata",n_cam:"Camere",n_rep:"Report",
+d_time:"Ora",d_cam:"Telecamera",d_zone:"Zona",d_item:"Prodotto",d_amt:"Importo",d_state:"Stato",nofr:"L'app non mostra immagini: solo ora, telecamera, prodotto e importo.",
+what:"Visto uscire alle {t} dalla zona {z}, senza un conto registrato in quel momento.",b_seen:"Segna come vista",b_flag:"Segnala al responsabile",b_close:"Chiudi",st_new:"Da vedere",st_seen:"Vista",st_flag:"Segnalata",
+s_t:"Impostazioni",s_lang:"Lingua",s_wa:"Avviso su WhatsApp",s_mail:"Avviso per email",s_time:"Report ogni mattina alle",s_note:"Questa è una demo con dati di esempio. Con i dati veri trovi qui le differenze del tuo locale.",done:"Fatto",
+venue:"Locale di esempio · Svizzera",d_ok:"Segnata come vista",d_fl:"Segnalata",
+bar_z:"bancone",pass_z:"pass",i_spritz:"Spritz",i_gin:"Gin tonic",i_moj:"Mojito",i_beer:"Birra",i_soft:"Cocktail analcolico",i_wine:"Bottiglia di vino",i_steak:"Tagliata",i_sea:"Insalata di mare",
+c1:"Ingresso",c2:"Bancone",c3:"Pass della cucina",c4:"Magazzino",c1t:"Non usata per il conteggio.",c2t:"Si vedono le mani e il piano di lavoro. Inquadratura buona.",c3t:"Controluce dalla finestra dopo le 19:30. Sposta la telecamera di circa 1 m a sinistra o abbassa la tenda.",c4t:"Un pilastro copre la porta della cella frigo. Alza la telecamera di 40 cm o aggiungine una sul lato opposto.",
+wd:["Lun","Mar","Mer","Gio","Ven","Sab","Dom"],date:"Lunedì 30 novembre",adv_m:"Ciao Moreno, vorrei la consulenza sul posizionamento delle telecamere."},
+de:{demo:"Demo · Beispieldaten",hello:"Guten Morgen",hello_s:"So lief der gestrige Abend.",seen:"in den Kameras hinausgegangen",reg:"in der Kasse erfasst",diff:"nicht erfasst",
+value_t:"Wert der Abweichungen",value_s:"Was ohne Bonierung hinausging, zum Listenpreis.",bar:"Theke",pass:"Pass",tocheck:"Zu prüfen",all_diff:"Alle Abweichungen ansehen",pass_t:"Zeit am Pass",min:"Minuten im Schnitt",
+med_s:"Von der Bestellung bis zum Teller am Pass. Spitze um 21:00: 15 Minuten.",t_diff:"Abweichungen",t_diff_s:"Jeder in der Kamera gesehene Ausgang ohne Bon in der Kasse.",f_all:"Alle",f_new:"Zu sehen",total:"Total",
+t_eve:"Der Abend",t_eve_s:"Was hinausging und was boniert wurde, Stunde für Stunde.",per_hour:"Ausgänge pro Stunde",k_seen:"Gesehen",k_reg:"Erfasst",med_h:"Durchschnittliche Minuten am Pass, pro Stunde",slow:"Das langsamste Gericht",
+t_cam:"Kameras",t_cam_s:"Zustand und Position jeder Kamera: Eine Kamera zählt nur, was sie gut sieht.",ok:"Passt",warn:"Verbessern",dist:"Distanz",ang:"Winkel",light:"Licht",
+adv_t:"Möchten Sie einen Positionierungsplan?",adv_s:"Mit einem Standbild pro Kamera sage ich Ihnen, was zu versetzen oder zu ergänzen ist.",adv_b:"Beratung anfragen",
+t_rep:"Berichte",t_rep_s:"Die Zusammenfassung der Tage, jeden Morgen um 8 Uhr.",w_n:"Abweichungen in 7 Tagen",w_v:"Wert in 7 Tagen",days:"Letzte 7 Tage",pdf:"Bericht als PDF laden",pdf_t:"Das PDF gibt es mit den echten Daten Ihres Betriebs.",
+n_mat:"Morgen",n_diff:"Abweichung",n_eve:"Abend",n_cam:"Kameras",n_rep:"Bericht",
+d_time:"Uhrzeit",d_cam:"Kamera",d_zone:"Bereich",d_item:"Produkt",d_amt:"Betrag",d_state:"Status",nofr:"Die App zeigt keine Bilder: nur Uhrzeit, Kamera, Produkt und Betrag.",
+what:"Um {t} im Bereich {z} hinausgegangen, ohne zu diesem Zeitpunkt erfasste Rechnung.",b_seen:"Als gesehen markieren",b_flag:"Der Leitung melden",b_close:"Schliessen",st_new:"Zu sehen",st_seen:"Gesehen",st_flag:"Gemeldet",
+s_t:"Einstellungen",s_lang:"Sprache",s_wa:"Hinweis per WhatsApp",s_mail:"Hinweis per E-Mail",s_time:"Bericht jeden Morgen um",s_note:"Dies ist eine Demo mit Beispieldaten. Mit echten Daten sehen Sie hier die Abweichungen Ihres Betriebs.",done:"Fertig",
+venue:"Beispielbetrieb · Schweiz",d_ok:"Als gesehen markiert",d_fl:"Gemeldet",
+bar_z:"Theke",pass_z:"Pass",i_spritz:"Spritz",i_gin:"Gin Tonic",i_moj:"Mojito",i_beer:"Bier",i_soft:"Alkoholfreier Cocktail",i_wine:"Flasche Wein",i_steak:"Entrecôte",i_sea:"Meeresfrüchtesalat",
+c1:"Eingang",c2:"Theke",c3:"Pass der Küche",c4:"Lager",c1t:"Wird nicht zum Zählen verwendet.",c2t:"Hände und Arbeitsfläche sind zu sehen. Guter Bildausschnitt.",c3t:"Gegenlicht vom Fenster nach 19:30. Die Kamera etwa 1 m nach links versetzen oder den Vorhang schliessen.",c4t:"Ein Pfeiler verdeckt die Tür des Kühlraums. Die Kamera 40 cm höher setzen oder auf der Gegenseite eine ergänzen.",
+wd:["Mo","Di","Mi","Do","Fr","Sa","So"],date:"Montag, 30. November",adv_m:"Hallo Moreno, ich möchte die Beratung zur Kamerapositionierung."},
+fr:{demo:"Démo · données d'exemple",hello:"Bonjour",hello_s:"Voici comment s'est passée la soirée d'hier.",seen:"vus sortir par les caméras",reg:"enregistrés en caisse",diff:"non enregistrés",
+value_t:"Valeur des écarts",value_s:"Ce qui est sorti sans être encaissé, au prix de la carte.",bar:"Comptoir",pass:"Passe",tocheck:"À vérifier",all_diff:"Voir tous les écarts",pass_t:"Temps à la passe",min:"minutes en moyenne",
+med_s:"De la commande à l'assiette à la passe. Pic à 21:00 : 15 minutes.",t_diff:"Écarts",t_diff_s:"Chaque sortie vue en caméra sans ticket en caisse.",f_all:"Tous",f_new:"À voir",total:"Total",
+t_eve:"La soirée",t_eve_s:"Ce qui est sorti et ce qui a été encaissé, heure par heure.",per_hour:"Sorties par heure",k_seen:"Vues",k_reg:"Enregistrées",med_h:"Minutes moyennes à la passe, par heure",slow:"Le plat le plus lent",
+t_cam:"Caméras",t_cam_s:"État et position de chaque caméra : une caméra ne compte que ce qu'elle voit bien.",ok:"Convient",warn:"À améliorer",dist:"Distance",ang:"Angle",light:"Lumière",
+adv_t:"Un plan de positionnement ?",adv_s:"Avec une image fixe par caméra, je vous dis quoi déplacer ou ajouter.",adv_b:"Demander le conseil",
+t_rep:"Rapports",t_rep_s:"Le résumé des jours, chaque matin à 8 h.",w_n:"écarts en 7 jours",w_v:"valeur en 7 jours",days:"7 derniers jours",pdf:"Télécharger le rapport en PDF",pdf_t:"Le PDF existe avec les vraies données de votre établissement.",
+n_mat:"Matin",n_diff:"Écarts",n_eve:"Soirée",n_cam:"Caméras",n_rep:"Rapport",
+d_time:"Heure",d_cam:"Caméra",d_zone:"Zone",d_item:"Produit",d_amt:"Montant",d_state:"Statut",nofr:"L'app n'affiche pas d'images : seulement l'heure, la caméra, le produit et le montant.",
+what:"Vu sortir à {t} de la zone {z}, sans note enregistrée à ce moment.",b_seen:"Marquer comme vu",b_flag:"Signaler au responsable",b_close:"Fermer",st_new:"À voir",st_seen:"Vu",st_flag:"Signalé",
+s_t:"Réglages",s_lang:"Langue",s_wa:"Alerte WhatsApp",s_mail:"Alerte par e-mail",s_time:"Rapport chaque matin à",s_note:"Ceci est une démo avec des données d'exemple. Avec les vraies données, vous trouvez ici les écarts de votre établissement.",done:"Terminé",
+venue:"Établissement d'exemple · Suisse",d_ok:"Marqué comme vu",d_fl:"Signalé",
+bar_z:"comptoir",pass_z:"passe",i_spritz:"Spritz",i_gin:"Gin tonic",i_moj:"Mojito",i_beer:"Bière",i_soft:"Cocktail sans alcool",i_wine:"Bouteille de vin",i_steak:"Entrecôte",i_sea:"Salade de fruits de mer",
+c1:"Entrée",c2:"Comptoir",c3:"Passe de la cuisine",c4:"Réserve",c1t:"Non utilisée pour le comptage.",c2t:"On voit les mains et le plan de travail. Bon cadrage.",c3t:"Contre-jour de la fenêtre après 19:30. Déplacez la caméra d'environ 1 m vers la gauche ou baissez le store.",c4t:"Un pilier cache la porte de la chambre froide. Montez la caméra de 40 cm ou ajoutez-en une du côté opposé.",
+wd:["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"],date:"Lundi 30 novembre",adv_m:"Bonjour Moreno, je voudrais le conseil sur l'emplacement des caméras."},
+en:{demo:"Demo · sample data",hello:"Good morning",hello_s:"Here is how last night went.",seen:"seen leaving on camera",reg:"rung up on the till",diff:"not rung up",
+value_t:"Value of the differences",value_s:"What left without being rung up, at menu price.",bar:"Bar",pass:"Pass",tocheck:"To check",all_diff:"See all differences",pass_t:"Time at the pass",min:"minutes on average",
+med_s:"From order to plate at the pass. Peak at 21:00: 15 minutes.",t_diff:"Differences",t_diff_s:"Every item seen leaving on camera without a sale on the till.",f_all:"All",f_new:"To see",total:"Total",
+t_eve:"The evening",t_eve_s:"What left and what was rung up, hour by hour.",per_hour:"Items per hour",k_seen:"Seen",k_reg:"Rung up",med_h:"Average minutes at the pass, per hour",slow:"The slowest dish",
+t_cam:"Cameras",t_cam_s:"Status and position of each camera: a camera only counts what it sees well.",ok:"Good",warn:"Needs work",dist:"Distance",ang:"Angle",light:"Light",
+adv_t:"Want a placement plan?",adv_s:"From one still per camera I tell you what to move or add.",adv_b:"Ask for the consultation",
+t_rep:"Reports",t_rep_s:"A summary of the days, every morning at 8.",w_n:"differences in 7 days",w_v:"value in 7 days",days:"Last 7 days",pdf:"Download the report as PDF",pdf_t:"The PDF comes with the real data from your venue.",
+n_mat:"Morning",n_diff:"Differences",n_eve:"Evening",n_cam:"Cameras",n_rep:"Reports",
+d_time:"Time",d_cam:"Camera",d_zone:"Area",d_item:"Item",d_amt:"Amount",d_state:"Status",nofr:"The app shows no images: only time, camera, item and amount.",
+what:"Seen leaving at {t} from the {z}, with no sale recorded at that moment.",b_seen:"Mark as seen",b_flag:"Flag to the manager",b_close:"Close",st_new:"To see",st_seen:"Seen",st_flag:"Flagged",
+s_t:"Settings",s_lang:"Language",s_wa:"WhatsApp alert",s_mail:"Email alert",s_time:"Report every morning at",s_note:"This is a demo with sample data. With real data you will see your own venue's differences here.",done:"Done",
+venue:"Sample venue · Switzerland",d_ok:"Marked as seen",d_fl:"Flagged",
+bar_z:"bar",pass_z:"pass",i_spritz:"Spritz",i_gin:"Gin and tonic",i_moj:"Mojito",i_beer:"Beer",i_soft:"Soft cocktail",i_wine:"Bottle of wine",i_steak:"Sliced steak",i_sea:"Seafood salad",
+c1:"Entrance",c2:"Bar",c3:"Kitchen pass",c4:"Storeroom",c1t:"Not used for counting.",c2t:"Hands and the work surface are visible. Good framing.",c3t:"Backlight from the window after 19:30. Move the camera about 1 m to the left or lower the blind.",c4t:"A pillar hides the cold-room door. Raise the camera by 40 cm or add one on the opposite side.",
+wd:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],date:"Monday, 30 November",adv_m:"Hi Moreno, I'd like the camera placement consultation."}
+};
+
+/* dati di esempio: una serata inventata, nessun fotogramma */
+const D=[
+ {id:1,z:"bar",cam:"CH02",t:"19:42",i:"i_spritz",a:14},
+ {id:2,z:"bar",cam:"CH02",t:"20:05",i:"i_gin",a:18},
+ {id:3,z:"bar",cam:"CH02",t:"20:31",i:"i_wine",a:60},
+ {id:4,z:"bar",cam:"CH02",t:"20:48",i:"i_moj",a:16},
+ {id:5,z:"bar",cam:"CH02",t:"21:10",i:"i_beer",a:8},
+ {id:6,z:"pass",cam:"CH03",t:"21:26",i:"i_steak",a:24},
+ {id:7,z:"bar",cam:"CH02",t:"21:52",i:"i_beer",a:8},
+ {id:8,z:"bar",cam:"CH02",t:"22:14",i:"i_soft",a:12},
+ {id:9,z:"pass",cam:"CH03",t:"22:40",i:"i_sea",a:18}];
+const SEEN0=[5,6,7,8,9]; /* quelle già viste in partenza */
+const HOURS=["18","19","20","21","22","23","00"], SERVED=[8,19,34,47,41,28,14], DIFFH=[0,1,3,3,2,0,0], MED=[9,10,12,15,13,10,8];
+const CAMS=[{k:"c1",ico:"i-pin",s:[70,60,75],ok:true},{k:"c2",ico:"i-glass",s:[92,88,85],ok:true},{k:"c3",ico:"i-plate",s:[78,70,42],ok:false},{k:"c4",ico:"i-video",s:[55,48,80],ok:false}];
+const WEEK=[[0,9,178],[6,4,62],[5,11,240],[4,3,41],[3,6,96],[2,2,28],[1,5,74]]; /* [giorno della settimana, differenze, CHF] */
+
+let cur="it",tab="mattino",filter="all";
+const ST={}; let SET={wa:true,mail:false,time:"08:00"};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const t=k=>(T[cur]&&T[cur][k])||T.it[k]||k;
+const $=s=>document.querySelector(s);
+const status=d=>ST[d.id]||(SEEN0.includes(d.id)?"seen":"new");
+const sum=a=>a.reduce((x,y)=>x+y,0);
+
+function svg(id){return '<svg class="ic"><use href="#'+id+'"/></svg>'}
+function rowHTML(d){
+  const s=status(d);
+  return '<li><button class="it" type="button" data-d="'+d.id+'"><span class="tl">'+svg(d.z==="bar"?"i-glass":"i-plate")+'</span><span class="tx"><b>'+t(d.i)+'</b><small>'+d.t+' · '+d.cam+' · '+t(d.z+"_z")+'</small></span><span class="am">CHF '+d.a+'<br><span class="pill '+s+'">'+t("st_"+s)+'</span></span></button></li>';
+}
+function render(){
+  document.documentElement.lang=cur;
+  document.querySelectorAll("[data-k]").forEach(e=>{e.textContent=t(e.dataset.k)});
+  $("#venue").textContent=t("venue"); $("#date").textContent=t("date");
+  const all=sum(D.map(d=>d.a)), vb=sum(D.filter(d=>d.z==="bar").map(d=>d.a)), vp=all-vb;
+  $("#n-seen").textContent=sum(SERVED); $("#n-diff").textContent=D.length; $("#n-reg").textContent=sum(SERVED)-D.length;
+  $("#val").textContent="CHF "+all; $("#v-b").textContent="CHF "+vb; $("#v-p").textContent="CHF "+vp;
+  $("#sp-b").style.width=(vb/all*100)+"%"; $("#sp-p").style.width=(vp/all*100)+"%";
+  $("#med").textContent="11"; $("#med-s").textContent=t("med_s");
+  $("#l-new").innerHTML=D.filter(d=>status(d)==="new").slice(0,3).map(rowHTML).join("")||"";
+  const nNew=D.filter(d=>status(d)==="new").length;
+  const F=[["all",t("f_all")+" "+D.length],["bar",t("bar")+" "+D.filter(d=>d.z==="bar").length],["pass",t("pass")+" "+D.filter(d=>d.z==="pass").length],["new",t("f_new")+" "+nNew]];
+  $("#chips").innerHTML=F.map(f=>'<button type="button" data-f="'+f[0]+'" aria-pressed="'+(filter===f[0])+'">'+f[1]+'</button>').join("");
+  const L=D.filter(d=>filter==="all"||(filter==="new"?status(d)==="new":d.z===filter));
+  $("#l-all").innerHTML=L.map(rowHTML).join(""); $("#tot").textContent="CHF "+sum(L.map(d=>d.a));
+  const mx=Math.max.apply(null,SERVED), pk=SERVED.indexOf(mx);
+  $("#chart").innerHTML=HOURS.map((h,i)=>'<div class="c'+(i===pk?" pk":"")+'"><div class="bars"><i class="a" style="height:'+(SERVED[i]/mx*100)+'%"></i><i class="b" style="height:'+((SERVED[i]-DIFFH[i])/mx*100)+'%"></i></div><small>'+h+'</small></div>').join("");
+  const mm=Math.max.apply(null,MED);
+  $("#tm").innerHTML=MED.map((v,i)=>'<i class="'+(v===mm?"pk":"")+'" style="height:'+(v/mm*100)+'%"><span>'+v+'</span></i>').join("");
+  $("#slow").textContent=t("i_steak")+" · 19 min";
+  $("#cams").innerHTML=CAMS.map(c=>'<div class="box cam"><header><span class="tl">'+svg(c.ico)+'</span><div><b>'+t(c.k)+'</b><small>CH0'+c.k.slice(1)+'</small></div><span class="pill st '+(c.ok?"seen":"new")+'">'+t(c.ok?"ok":"warn")+'</span></header>'+
+    [["dist",0],["ang",1],["light",2]].map(m=>'<div class="m"><span>'+t(m[0])+'</span><div class="tr"><i style="width:'+c.s[m[1]]+'%;background:'+(c.s[m[1]]>=70?"#3DDCC0":c.s[m[1]]>=50?"#FFC62E":"#FF6B5A")+'"></i></div><b>'+c.s[m[1]]+'</b></div>').join("")+
+    '<p class="tip '+(c.ok?"ok":"")+'">'+t(c.k+"t")+'</p></div>').join("");
+  $("#adv").href="https://wa.me/41766719089?text="+encodeURIComponent(t("adv_m"));
+  const wd=T[cur].wd, mxw=Math.max.apply(null,WEEK.map(w=>w[2]));
+  $("#w-n").textContent=sum(WEEK.map(w=>w[1])); $("#w-v").textContent="CHF "+sum(WEEK.map(w=>w[2]));
+  $("#days").innerHTML=WEEK.map((w,i)=>'<li><div class="box day"><div><b>'+wd[w[0]]+'</b><small>'+(30-i-(i>0?0:0))+'.11</small></div><div class="tr"><i style="width:'+(w[2]/mxw*100)+'%"></i></div><div class="am">CHF '+w[2]+'<small>'+w[1]+' · '+t("t_diff").toLowerCase()+'</small></div></div></li>').join("");
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===tab?"page":"false"));
+}
+function go(s,focus){
+  if(!document.getElementById("s-"+s))s="mattino"; tab=s;
+  document.querySelectorAll(".screen").forEach(e=>e.classList.toggle("on",e.id==="s-"+s));
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===s?"page":"false"));
+  if(location.hash!=="#"+s)history.replaceState(null,"","#"+s);
+  window.scrollTo(0,0);
+}
+function openSheet(html){$("#panel").innerHTML=html;$("#sheet").hidden=false;const f=$("#panel").querySelector("button,select");if(f)f.focus();}
+function closeSheet(){$("#sheet").hidden=true}
+function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),2200)}
+function detail(id){
+  const d=D.find(x=>x.id===id), s=status(d);
+  openSheet('<span class="lbl">'+t("d_state")+' · <span class="pill '+s+'" style="margin:0">'+t("st_"+s)+'</span></span><h2 id="p-t">'+t(d.i)+'</h2><p class="sub">'+t("what").replace("{t}",d.t).replace("{z}",t(d.z+"_z"))+'</p>'+
+   '<div class="kv"><div><span>'+t("d_time")+'</span><b>'+d.t+'</b></div><div><span>'+t("d_cam")+'</span><b>'+d.cam+'</b></div><div><span>'+t("d_zone")+'</span><b>'+t(d.z+"_z")+'</b></div><div><span>'+t("d_item")+'</span><b>'+t(d.i)+'</b></div><div><span>'+t("d_amt")+'</span><b>CHF '+d.a+'</b></div></div>'+
+   '<p class="note">'+t("nofr")+'</p><div class="row"><button class="btn" type="button" data-set="seen" data-id="'+id+'">'+t("b_seen")+'</button><button class="btn alt" type="button" data-set="flag" data-id="'+id+'">'+t("b_flag")+'</button></div>');
+}
+function settings(){
+  openSheet('<h2 id="p-t">'+t("s_t")+'</h2><div class="ctrl"><label>'+t("s_lang")+'</label><div class="langs">'+["it","de","fr","en"].map(l=>'<button type="button" data-lang="'+l+'" aria-pressed="'+(l===cur)+'">'+l.toUpperCase()+'</button>').join("")+'</div></div>'+
+   '<div class="ctrl"><label for="sw-wa">'+t("s_wa")+'</label><button class="sw" id="sw-wa" type="button" data-sw="wa" aria-pressed="'+SET.wa+'"></button></div>'+
+   '<div class="ctrl"><label for="sw-mail">'+t("s_mail")+'</label><button class="sw" id="sw-mail" type="button" data-sw="mail" aria-pressed="'+SET.mail+'"></button></div>'+
+   '<div class="ctrl"><label for="sel-time">'+t("s_time")+'</label><select id="sel-time">'+["07:00","08:00","09:00"].map(h=>'<option'+(h===SET.time?" selected":"")+'>'+h+'</option>').join("")+'</select></div>'+
+   '<p class="note">'+t("s_note")+'</p><button class="btn block" type="button" data-close="1">'+t("done")+'</button>');
+}
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]"); if(g){go(g.dataset.go);return}
+  const dd=e.target.closest("[data-d]"); if(dd){detail(+dd.dataset.d);return}
+  const f=e.target.closest("[data-f]"); if(f){filter=f.dataset.f;render();return}
+  const s=e.target.closest("[data-set]"); if(s){ST[+s.dataset.id]=s.dataset.set;ls.set("lens-st",ST);closeSheet();render();toast(t(s.dataset.set==="seen"?"d_ok":"d_fl"));return}
+  const l=e.target.closest("[data-lang]"); if(l){cur=l.dataset.lang;ls.set("lens-lang",cur);render();settings();return}
+  const w=e.target.closest("[data-sw]"); if(w){SET[w.dataset.sw]=!SET[w.dataset.sw];ls.set("lens-set",SET);w.setAttribute("aria-pressed",SET[w.dataset.sw]);return}
+  if(e.target.closest("[data-close]")||e.target===$("#sheet")){closeSheet();return}
+  if(e.target.closest("#gear")){settings();return}
+  if(e.target.closest("#pdf")){toast(t("pdf_t"));return}
+});
+document.addEventListener("change",e=>{if(e.target.id==="sel-time"){SET.time=e.target.value;ls.set("lens-set",SET)}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+window.addEventListener("hashchange",()=>go(location.hash.slice(1)));
+
+Object.assign(ST,ls.get("lens-st",{}));Object.assign(SET,ls.get("lens-set",{}));
+const nl=((navigator.language||"it").slice(0,2)).toLowerCase(), q=(location.search.match(/lang=(it|de|fr|en)/)||[])[1];
+cur=q||ls.get("lens-lang",null)||(T[nl]?nl:"it");
+render(); go(location.hash.slice(1)||"mattino");
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/app/sw.js",{scope:"/app/"}).catch(function(){});</script>
+</body>
+</html>
