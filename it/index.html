@@ -621,6 +621,11 @@ h1,h2,h3{letter-spacing:-.015em}
   .tabpanel:not([hidden]){animation:none}
 }
 
+/* telefono con l'app vera (solo sul sito): l'app a 390 px ridotta per stare nello schermo */
+.appwrap{position:relative;width:288px;max-width:100%;aspect-ratio:288/579;border-radius:36px;overflow:hidden;background:#120A2A}
+.appwrap iframe{position:absolute;left:0;top:0;width:390px;height:784px;border:0;transform:scale(.7385);transform-origin:0 0}
+@media (max-width:420px){.appwrap{width:100%}.appwrap iframe{transform:none;width:100%;height:100%}}
+
 /* ===== veste 21: pulsanti a lastra spessa (D2) e riquadri di vetro liquido (D4) ===== */
 :root{--leaf:6px 22px 6px 22px;--drop:38px 10px 38px 10px;--drop-s:26px 8px 26px 8px}
 
@@ -832,6 +837,7 @@ h1,h2,h3{letter-spacing:-.015em}
           </div>
           <div class="app-f"><span data-k="app_t">Tempo medio al pass</span><b data-k="app_tv">11 min</b></div>
         </div>
+        <div class="appwrap" hidden><iframe title="YSR Lens" loading="lazy" width="390" height="784"></iframe></div>
       </div>
       <figcaption class="callouts">
         <span class="co c2"><span class="ci"><svg class="ic"><use href="#i-sun"/></svg></span><span data-k="an2">alle 8 sul tuo telefono</span></span>
@@ -1422,7 +1428,7 @@ app_r2:"Pass · 1 piatto senza comanda",
 app_r3:"Cassa · cassetto aperto, nessun incasso",
 app_t:"Tempo medio al pass",
 app_tv:"11 min",
-an1:"ogni differenza con ora e fotogramma",
+an1:"ogni differenza con ora e telecamera",
 an2:"alle 8 sul tuo telefono",
 an3:"niente volti: conta solo oggetti",
 rail_t:"Scegli cosa leggere",
@@ -1713,7 +1719,7 @@ app_r2:"Pass · 1 Gericht ohne Bestellung",
 app_r3:"Kasse · Schublade offen, keine Zahlung",
 app_t:"Ø Zeit am Pass",
 app_tv:"11 Min.",
-an1:"jede Differenz mit Uhrzeit und Standbild",
+an1:"jede Differenz mit Uhrzeit und Kamera",
 an2:"um 8 Uhr auf Ihrem Handy",
 an3:"keine Gesichter: es zählt nur Dinge",
 rail_t:"Was möchten Sie lesen?",
@@ -2004,7 +2010,7 @@ app_r2:"Passe · 1 plat sans bon",
 app_r3:"Caisse · tiroir ouvert, aucun encaissement",
 app_t:"Temps moyen au passe",
 app_tv:"11 min",
-an1:"chaque écart avec l'heure et l'image",
+an1:"chaque écart avec l'heure et la caméra",
 an2:"à 8 h sur votre téléphone",
 an3:"aucun visage : seulement des objets",
 rail_t:"Choisissez quoi lire",
@@ -2295,7 +2301,7 @@ app_r2:"Pass · 1 dish, no ticket",
 app_r3:"Till · drawer opened, no sale",
 app_t:"Average time at the pass",
 app_tv:"11 min",
-an1:"every gap with its time and frame",
+an1:"every gap with its time and camera",
 an2:"on your phone at 8 am",
 an3:"no faces: it only counts things",
 rail_t:"Pick what to read",
@@ -2391,7 +2397,7 @@ function setLang(l){
   document.querySelectorAll("[data-k]").forEach(el=>{const v=d[el.dataset.k]; if(v==null) return; if(v.indexOf("<")>-1) el.innerHTML=v; else el.textContent=v;});
   document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l?"true":"false"));
   document.querySelectorAll("[data-ph]").forEach(el=>{const v=d[el.dataset.ph]; if(v!=null) el.placeholder=v;});
-  renderEx(); readTimes(); setTitle(); updSend(); document.querySelectorAll("[data-app]").forEach(a=>{a.href="https://camerasthatcount.github.io/app/?lang="+cur}); if(typeof inkNow==="function") inkNow();
+  renderEx(); readTimes(); setTitle(); updSend(); document.querySelectorAll("[data-app]").forEach(a=>{a.href="https://camerasthatcount.github.io/app/?lang="+cur}); if(window.TCC_SITE){const fr=document.querySelector(".appwrap iframe"),u="/app/?embed=1&lang="+cur; if(fr){ if(fr.getAttribute("src")!==u) fr.setAttribute("src",u); fr.parentNode.hidden=false; document.querySelector(".phone .screen").hidden=true; }} if(typeof inkNow==="function") inkNow();
   try{localStorage.setItem("tcc-lang",l)}catch(e){}
 }
 function savedLang(){
