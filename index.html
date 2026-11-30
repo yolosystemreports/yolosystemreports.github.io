@@ -693,10 +693,10 @@ h1,h2,h3{letter-spacing:-.015em}
 /* sotto pagine: macchie di colore dietro il vetro */
 .sub-in{position:relative;isolation:isolate}
 .sub-in::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
-  radial-gradient(240px 240px at 98% 14%,rgba(255,198,46,.42),transparent 70%),
-  radial-gradient(300px 300px at 0% 46%,rgba(109,61,245,.26),transparent 70%),
-  radial-gradient(260px 260px at 100% 82%,rgba(255,122,26,.26),transparent 70%),
-  radial-gradient(240px 240px at 2% 96%,rgba(47,107,255,.2),transparent 70%)}
+  radial-gradient(170px 170px at calc(100% - 120px) 14%,rgba(255,198,46,.5),transparent 70%),
+  radial-gradient(180px 180px at 130px 46%,rgba(109,61,245,.3),transparent 70%),
+  radial-gradient(170px 170px at calc(100% - 120px) 82%,rgba(255,122,26,.32),transparent 70%),
+  radial-gradient(170px 170px at 120px 96%,rgba(47,107,255,.26),transparent 70%)}
 
 @media (max-width:700px){
   :root{--drop:30px 8px 30px 8px;--drop-s:22px 7px 22px 7px}
