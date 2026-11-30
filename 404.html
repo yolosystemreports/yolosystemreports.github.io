@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cameras that count</title>
+<title>Yolo System Reports</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/img/icona.png">
 <style>
@@ -14,6 +14,31 @@ p{margin:0 0 18px;color:#3E5C68}
 a{display:inline-block;margin:0 8px 10px 0;background:#0B2F3F;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 20px}
 a:focus-visible{outline:3px solid #FF5D3A;outline-offset:3px}
 </style>
+<!--contatore-umami--><script>(function(){
+var ID="8d8302e5-803a-4118-bc01-e9d2762025ce";
+if(/[?&]embed=1/.test(location.search)||/^INSERIRE/.test(ID))return;
+var q=[],ready=false;
+function ev(n){if(ready&&window.umami&&umami.track)umami.track(n);else q.push(n)}
+var s=document.createElement("script");s.defer=true;s.src="https://cloud.umami.is/script.js";
+s.setAttribute("data-website-id",ID);s.setAttribute("data-domains","yolosystemreports.github.io");s.setAttribute("data-do-not-track","true");
+s.onload=function(){ready=true;q.splice(0).forEach(ev)};
+document.head.appendChild(s);
+document.addEventListener("click",function(e){
+var t=e.target;if(!t||!t.closest)return;
+if(t.closest("#pf-send"))return ev("whatsapp-prova-invia");
+if(t.closest("a")&&t.closest("a").querySelector('[data-k^="cta_wa"]'))return ev("whatsapp-scrivimi");
+if(t.closest("[data-app]"))return ev("apri-app");
+var l=t.closest("button[data-lang]");if(l)ev("lingua-"+l.getAttribute("data-lang"));
+},true);
+/* sezioni viste (pagina unica con viste, oppure pagine vere): solo il nome, mai il contenuto */
+function sez(n){ev("vista-"+n)}
+document.addEventListener("DOMContentLoaded",function(){
+var seen={},vs=document.querySelectorAll(".view[data-view]");
+function chk(){vs.forEach(function(v){if(!v.hidden&&!seen[v.dataset.view]){seen[v.dataset.view]=1;if(v.dataset.view!=="home")sez(v.dataset.view)}})}
+if(vs.length){chk();new MutationObserver(chk).observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden"]})}
+else{var m=location.pathname.match(/\/([a-z-]+)\/?$/);if(m&&!/^(it|de|fr|en|app)$/.test(m[1]))sez(m[1])}
+});
+})();</script>
 </head>
 <body>
 <main>
